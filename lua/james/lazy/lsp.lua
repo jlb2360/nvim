@@ -28,7 +28,6 @@ return {
             ensure_installed = {
                 "lua_ls",
                 "pyright",
-                "clangd",
                 "rust_analyzer"
             },
             handlers = {
@@ -54,6 +53,19 @@ return {
                 end,
             }
         })
+
+        -- System-installed clangd (managed by apt, not Mason)
+        vim.lsp.config("clangd", {
+            capabilities = capabilities,
+            cmd = {
+                "clangd",
+                "--background-index",
+                "--clang-tidy",
+                "--header-insertion=never",
+                "--query-driver=/usr/bin/arm-none-eabi-*",
+            },
+        })
+        vim.lsp.enable("clangd")
 
         local cmp_select = { behavior = cmp.SelectBehavior.Select }
 
